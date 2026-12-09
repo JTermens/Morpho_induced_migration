@@ -1,0 +1,50 @@
+// Parameter file for a phase space exploration of durotaxis
+
+verbosity=0;
+// bool debug=1; 
+
+string rootDir = "/home/joan/Documents/Tesi_doct/Projects/Active_fingering/Simul_runs/bifurcation_exploration";
+// string rootDir = "/home/joan/Documents/Simul_runs/exploration_semiplane";
+
+string simulName = "bifurcation_La1_smaller_La3";
+
+// Fixed parameters
+real[int] LcList = [25];
+real[int] LambdaList = [500];
+
+real zi = 0.1;
+
+// Mesh parameters
+real l0 = 320;
+real lx = 25*l0;
+int nFingers = 1;
+real obd = 50.; // Boundary mesh density
+real ibd = 10.; // Inner boundary mesh density
+real bLayerWidth = 0.25;
+
+// Exploration variables:
+
+// Perturbation amplitude
+real minAmp = 0;
+real maxAmp = 0.8*l0;
+real dAmp = 0.005*l0;
+// int nAmp = lrint((maxAmp-minAmp)/dAmp)+1; // 201; +1 to include the minimum value
+
+// Monolayer contractility
+real minZeta = 50;
+real maxZeta = -500;
+real dZeta = -2;
+// int nZeta = lrint((maxZeta-minZeta)/dZeta)+1; // 201; +1 to include the minimum value
+
+real[int] AmpList(161);
+
+real[int] ZetaList(226);
+
+for (int iAmp=0; iAmp<161; iAmp++) {AmpList[iAmp] = minAmp + dAmp*iAmp;}
+for (int iZeta=0; iZeta<226; iZeta++) {ZetaList[iZeta] = minZeta + dZeta*iZeta;}
+
+bool saveLocalSols = 0;
+bool saveFreeBnd = 1;
+
+int[int] i0Amp = [0,33,65,97,129];
+int[int] ifAmp = [32,64,96,128,160];

@@ -1,0 +1,41 @@
+// Parameter file for simulations of the evolution of durotaxis
+// by Joan Térmens; 06/03/2025 
+
+verbosity=0;
+// bool debug=0;
+
+string rootDir = "/home/joan/Documents/Tesi_doct/Projects/Active_fingering/Simul_runs/bifurcation_exploration";
+
+int nSimul = 4;   // Number of simulations
+string[int] simulNames = [
+  "semiplane_zeta170_amp02",
+  "semiplane_zeta170_amp005,
+  "semiplane_zeta270_amp005",
+  ];
+
+// Physical parameters of each problem
+real[int] ampList = [0.2*320, 0.05*320, 0.05*320]; // Amplitude of the perturbation [um].
+real[int] zetaList = [-170, -170, -270]; // -Contractility coef, [kPa]. < 0 to generate contractile stress.
+
+// Fixed parameters
+real[int] l0List = 320*[1, 1, 1];     // Initial radius of the monolayer, [μm].
+real[int] LcList = 25*[1, 1, 1];      // Nematic length, sqrt(K/a), [μm].
+real[int] etaList = 2.5e4*[1, 1, 1];  // Monolayer viscosity, [kPa·s].
+real[int] xiList = 0.1*[1, 1, 1]; // Friction coef, [kPa·s/μm²].
+real[int] ziList = 0.1*[1, 1, 1];     // Traction coef, [kPa/μm].
+
+int nFingers = 1;
+real lx = 25*320;
+
+// Numerical parameters of the simulations
+real obd = 50.;          // Outer boundary mesh density, obd points for adim. unit length.
+real ibd = 10.;          // Inner boundary mesh density.
+real bLayerWidth = 0.25; // Adim. width of the boundary layer (finer mesh), >= Lc/R0. 
+real dt = 1e-3;          // Adim. time step, real time step = dt * eta/(zi0*Lc).
+int NiterTime = 3000;    // Number of iterations, Max time = NiteTime * dt * eta/(zi0*Lc).
+bool keepPoints = 0;     // Keep the number of boundary points upon remeshing.
+
+// Save parameters
+bool bsave = 0;          // To save the solutions or not, handy for debugging.
+int dsave = 10;          // Save frame gap. Usually we do not need that many solutions to
+

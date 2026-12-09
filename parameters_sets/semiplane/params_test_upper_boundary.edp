@@ -1,0 +1,42 @@
+// Parameter file for a phase space exploration of durotaxis
+
+verbosity=0;
+// bool debug=1; 
+
+string rootDir = "/home/joan/Documents/Tesi_doct/Projects/Active_fingering/Simul_runs/upper_bound_test";
+// string rootDir = "/home/joan/Documents/Simul_runs/exploration_semiplane";
+
+string simulName = "La1_smaller_La3";
+
+// Fixed parameters
+real[int] LcList = [25];
+real[int] LambdaList = [500];
+real eps = -1e6;
+
+real zi = 0.1;
+
+// Mesh parameters
+real l0 = 320/*200*/;
+real lx = 25*l0;
+int nFingers = 1;
+real obd = 50.; // Boundary mesh density
+real ibd = 10.; // Inner boundary mesh density
+real bLayerWidth = 0.25;
+
+// Exploration variables:
+real[int] AmpList = [0.75*l0];
+
+// Monolayer contractility
+real minZeta = -50;
+real maxZeta = -800;
+real dZeta = -1;
+// int nZeta = lrint((maxZeta-minZeta)/dZeta)+1; // 201; +1 to include the minimum value
+
+real[int] ZetaList(751);
+for (int iZeta=0; iZeta<751; iZeta++) {ZetaList[iZeta] = minZeta + dZeta*iZeta;}
+
+bool saveLocalSols = 0;
+bool saveFreeBnd = 0;
+
+int[int] i0Amp = [0];
+int[int] ifAmp = [1];

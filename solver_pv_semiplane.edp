@@ -15,7 +15,42 @@ bool err = 0;
 
 // include "parameters_sets/parameters_poster_runs.edp"; // load the parameters
 include "lib/meshes.edp"; // load the mesh generation & remeshing functions
-include "parameters_sets/parameters_semiplane_evolution.edp"; // load the parameters
+include "parameters_sets/semiplane/parameters_bifurcation_evolution.edp"; // load the parameters
+
+real l0 = l0List[iSimul];
+
+// Simulation parameters---------------------------------------------
+
+// Mesh parameters
+real[string] meshParameters;
+meshParameters["amp"] = ampList[iSimul];
+meshParameters["lx"] = lx;
+meshParameters["lFree"] = l0List[iSimul];
+meshParameters["nFingers"] = nFingers;
+
+// Physical parameters
+real Lc = LcList[iSimul];     // Nematic length [um].
+real zeta = zetaList[iSimul]; // -Constractility [kPa].
+real eta = etaList[iSimul];   // Viscosity [kPa·s].
+real xi = xiList[iSimul];     // Friction [kPa·s/um²].
+real zi = ziList[iSimul];     // Traction [kPa/um].
+
+real lambda = sqrt(eta/xi);   // hydrodynamic sceening length.
+real La = zeta/zi;            // active length; < 0 (> 0) for contractile (extensile) stress
+real tscale = eta/(zi*Lc);    // Problem timescale
+real vscale = meshParameters["lFree"]/tscale; // Problem velocity scale
+
+// Problem Parameters
+real a = La/Lc;          // Active length, zeta/zi, and lFree ratio.
+real b =  meshParameters["lFree"]/lambda; // Hydrodynamic length, sqrt(eta/xi), and lFree ratio.
+real c =  meshParameters["lFree"]/Lc; // lFree and nematic length ratio.
+//-------------------------------------------------------------------
+
+// Console Log
+cout << "Simul semiplane: " << simulNames[iSimul] 
+     << ", saving = " << bsave << endl;
+cout << "a (La/Lc) = " << a << ", b (l0/lambda) = " << b 
+     << ", c (l0/Lc) = " << c << ", tscale = " << tscale << endl;
 
 // Create folder structure, parameters' file & header of the global 
 // solutions' -------------------------------------------------------
@@ -87,15 +122,6 @@ macro Norm(u) dist(u#x,u#y) + 1.e-12 //             // Vector norm + offset to a
 //-------------------------------------------------------------------
 
 // Construct the mesh -----------------------------------------------
-real l0 = l0List[iSimul];
-
-// Mesh parameters
-real[string] meshParameters;
-meshParameters["amp"] = ampList[iSimul];
-meshParameters["lx"] = lx;
-meshParameters["lFree"] = l0List[iSimul];
-meshParameters["nFingers"] = nFingers;
-
 // Mesh labels
 int[int] periodic = [1,3];
 int[int] free = [2];
@@ -127,32 +153,6 @@ if (debug) {
   );
 }
 //-------------------------------------------------------------------
-
-
-// Problem physical parameters --------------------------------------
-real Lc = LcList[iSimul];     // Nematic length [um].
-real zeta = zetaList[iSimul]; // -Constractility [kPa].
-real eta = etaList[iSimul];   // Viscosity [kPa·s].
-real xi = xiList[iSimul];     // Friction [kPa·s/um²].
-real zi = ziList[iSimul];     // Traction [kPa/um].
-
-real lambda = sqrt(eta/xi);   // hydrodynamic sceening length.
-real La = zeta/zi;            // active length; < 0 (> 0) for contractile (extensile) stress
-real tscale = eta/(zi*Lc);    // Problem timescale
-real vscale = meshParameters["lFree"]/tscale; // Problem velocity scale
-
-// Problem Parameters
-real a = La/Lc;          // Active length, zeta/zi, and lFree ratio.
-real b =  meshParameters["lFree"]/lambda; // Hydrodynamic length, sqrt(eta/xi), and lFree ratio.
-real c =  meshParameters["lFree"]/Lc; // lFree and nematic length ratio.
-//-------------------------------------------------------------------
-
-
-// Console Log
-cout << "Simul semiplane: " << simulNames[iSimul] 
-     << ", saving = " << bsave << endl;
-cout << "a (La/Lc) = " << a << ", b (l0/lambda) = " << b 
-     << ", c (l0/Lc) = " << c << ", tscale = " << tscale << endl;  
 
 // FEM spaces -------------------------------------------------------
 fespace Pol(Th, [P2, P2],periodic=perio);          // For polarity vector

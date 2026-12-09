@@ -9,8 +9,8 @@ string rootDir = "/home/joan/Documents/Tesi_doct/Projects/Active_fingering/Simul
 int nSimul = 4;   // Number of simulations
 string[int] simulNames = [
   "semiplane_zeta170_amp02",
-  "semiplane_zeta170_amp005,
-  "semiplane_zeta270_amp005",
+  "semiplane_zeta170_amp005",
+  "semiplane_zeta270_amp005"
   ];
 
 // Physical parameters of each problem

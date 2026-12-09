@@ -86,7 +86,7 @@ if (bsave){
   {ofstream fileGlobalSols (simulHomeDir+fileNameGlobalSols);  
     //fileGlobalSol.fixed;
     fileGlobalSols << "Global_Solutions" << endl
-            << "Time,avgDivV,xMin,yMin,xMax,yMax,vxMin,vxMax,dVx,"
+            << "Time,A1,avgDivV,xMin,yMin,xMax,yMax,vxMin,vxMax,dVx,"
             << "x0,dx0dt,dx2dt,dx0dtNum,dx2dtNum" << endl
             << "tscale,1/tscale,R,R,R,R,R/tscale,R/tscale,R/tscale,"
             << "R,R/tscale,R^3/tscale,R/tscale,R^3/tscale," << endl;
@@ -382,6 +382,7 @@ real x0 = (1/lFree)*int1d(Th,free[0])(x);
 real x2 = (1/lFree)*int1d(Th,free[0])(pow((x-x0),2));
 real dx0dt = (1/lFree)*int1d(Th,free[0])(vx);
 real dx2dt = (2/lFree)*int1d(Th,free[0])((x-x0)*(vx-dx0dt));
+real A1 = (2/lFree)*int1d(Th,free[0])((x-x0)*cos(2*pi*y/lFree));
 
 real dx0dtNum = 0; // Zero inicialization
 real dx2dtNum = 0;
@@ -579,6 +580,7 @@ for (int iterTime=0 ; iterTime<NiterTime ; iterTime++) {
   x2 = (1/lFree)*int1d(Th,free[0])(pow((x-x0),2));
   dx0dt = (1/lFree)*int1d(Th,free[0])(vx);
   dx2dt = (2/lFree)*int1d(Th,free[0])((x-x0)*(vx-dx0dt));
+  A1 = (2/lFree)*int1d(Th,free[0])((x-x0)*cos(2*pi*y/lFree));
 
   dx0dtNum = (x0-prevTimeStep["x0"])/dt;
   dx2dtNum = (x2-prevTimeStep["x2"])/dt;
@@ -684,7 +686,8 @@ for (int iterTime=0 ; iterTime<NiterTime ; iterTime++) {
     {ofstream fileGlobalSols (simulHomeDir+fileNameGlobalSols, append);
       
       fileGlobalSols.fixed;
-      fileGlobalSols << iterTime*dt << "," << avgDivV  << ","
+      fileGlobalSols << iterTime*dt << "," 
+                     << A1          << "," << avgDivV  << ","
                      << rMin[0]     << "," << rMin[0]  << ","
                      << rMax[1]     << "," << rMax[1]  << ","
                      << vxMin       << "," << vxMax    << ","

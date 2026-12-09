@@ -36,6 +36,6 @@ int NiterTime = 3000;    // Number of iterations, Max time = NiteTime * dt * eta
 bool keepPoints = 0;     // Keep the number of boundary points upon remeshing.
 
 // Save parameters
-bool bsave = 0;          // To save the solutions or not, handy for debugging.
+bool bsave = 1;          // To save the solutions or not, handy for debugging.
 int dsave = 10;          // Save frame gap. Usually we do not need that many solutions to
 

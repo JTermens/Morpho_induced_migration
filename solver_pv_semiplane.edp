@@ -87,8 +87,8 @@ if (bsave){
     //fileGlobalSol.fixed;
     fileGlobalSols << "Global_Solutions" << endl
             << "Time,A1,avgDivV,xMin,yMin,xMax,yMax,vxMin,vxMax,dVx,"
-            << "x0,dx0dt,dx2dt,dx0dtNum,dx2dtNum" << endl
-            << "tscale,1/tscale,R,R,R,R,R/tscale,R/tscale,R/tscale,"
+            << "x0,x2,dx0dt,dx2dt,dx0dtNum,dx2dtNum" << endl
+            << "tscale,adim,1/tscale,R,R,R,R,R/tscale,R/tscale,R/tscale,"
             << "R,R/tscale,R^3/tscale,R/tscale,R^3/tscale," << endl;
   }
 } 
@@ -585,6 +585,12 @@ for (int iterTime=0 ; iterTime<NiterTime ; iterTime++) {
   dx0dtNum = (x0-prevTimeStep["x0"])/dt;
   dx2dtNum = (x2-prevTimeStep["x2"])/dt;
 
+  if(debug){
+    cout << iterTime << " : time = " << iterTime*dt << "; lFree = " 
+         << lFree << "; A1 = " << A1 << "; dx0dt = " << dx0dt 
+         << "; dx2dt = " << dx2dt << endl;
+  }
+
   rMin = [bFree(0,0),bFree(1,0)]; // Free bnd point with a lower x.
   rMax = [bFree(0,0),bFree(1,0)]; // Free bnd point with a larger x.
 
@@ -612,7 +618,8 @@ for (int iterTime=0 ; iterTime<NiterTime ; iterTime++) {
 
   if (debug) {
     Pola vABS = sqrt(vx(x,y)^2 + vy(x,y)^2);
-    plot(/*Th,vABS,normal,*//*vx,*/Th,v, 
+    Pola vCurl = dvydx(x,y) - dvxdy(x,y);
+    plot(/*Th,vABS,normal,vx,v*/Th,vCurl, 
       value = true,
       fill = true,
       nbiso = 64,
@@ -688,8 +695,8 @@ for (int iterTime=0 ; iterTime<NiterTime ; iterTime++) {
       fileGlobalSols.fixed;
       fileGlobalSols << iterTime*dt << "," 
                      << A1          << "," << avgDivV  << ","
-                     << rMin[0]     << "," << rMin[0]  << ","
-                     << rMax[1]     << "," << rMax[1]  << ","
+                     << rMin[0]     << "," << rMin[1]  << ","
+                     << rMax[0]     << "," << rMax[1]  << ","
                      << vxMin       << "," << vxMax    << ","
                      << dVx         << ","
                      << x0          << "," << x2       << ","

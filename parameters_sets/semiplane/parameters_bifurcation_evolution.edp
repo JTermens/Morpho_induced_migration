@@ -4,7 +4,8 @@
 verbosity=0;
 // bool debug=0;
 
-string rootDir = "/home/joan/Documents/Tesi_doct/Projects/Active_fingering/Simul_runs/bifurcation_exploration";
+// string rootDir = "/home/joan/Documents/Tesi_doct/Projects/Active_fingering/Simul_runs/bifurcation_exploration";
+string rootDir = "/home/joan/Documents/Simul_runs/exploration_semiplane";
 
 int nSimul = 4;   // Number of simulations
 string[int] simulNames = [
